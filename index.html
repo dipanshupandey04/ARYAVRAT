@@ -1,0 +1,1056 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aryavart — The Living Memory of a Civilization</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;0,9..144,800;1,9..144,500;1,9..144,600&family=Literata:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Space+Mono:wght@400;700&family=Noto+Serif+Devanagari:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --night:#0E1016;--stone:#181310;--stone2:#221A14;
+  --terracotta:#A94A31;--terracotta-b:#D97A52;--terracotta-g:#F4A17C;
+  --copper:#8A6526;--copper-b:#C8983F;--copper-p:#EFCD82;
+  --parchment:#EFE6D3;--parchment-d:#AFA48C;--mist:rgba(239,230,211,0.62);
+  --line:rgba(239,230,211,0.09);--lineb:rgba(200,152,63,0.32);
+  --patina:#4F9C8C;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{background:var(--night);color:var(--parchment);font-family:'Literata',serif;overflow-x:hidden;min-height:100vh;}
+h1,h2,h3{font-family:'Fraunces',serif;font-weight:700;}
+a{color:var(--terracotta-b);text-decoration:none;}
+button{cursor:pointer;font-family:inherit;}
+::selection{background:var(--copper-b);color:var(--night);}
+img{max-width:100%;display:block;}
+:focus-visible{outline:2px solid var(--copper-b);outline-offset:3px;}
+@media (prefers-reduced-motion: reduce){*{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important;}}
+
+/* ══ RIVETED-PLATE SIGNATURE ══ */
+.riveted{position:relative;}
+.riveted::after{
+  content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;
+  background-image:
+    radial-gradient(circle at 11px 11px, rgba(200,152,63,.55) 1.6px, transparent 2.1px),
+    radial-gradient(circle at calc(100% - 11px) 11px, rgba(200,152,63,.55) 1.6px, transparent 2.1px),
+    radial-gradient(circle at 11px calc(100% - 11px), rgba(200,152,63,.55) 1.6px, transparent 2.1px),
+    radial-gradient(circle at calc(100% - 11px) calc(100% - 11px), rgba(200,152,63,.55) 1.6px, transparent 2.1px);
+}
+
+/* ══ DAWN BACKGROUND ══ */
+#dawn-canvas{
+  position:fixed;inset:0;z-index:0;pointer-events:none;
+  background:
+    radial-gradient(ellipse 90% 60% at 50% 115%,rgba(169,74,49,.30) 0%,transparent 60%),
+    radial-gradient(ellipse 120% 70% at 50% -10%,#171225 0%,#0E1016 55%,#08090C 100%);
+}
+.haze{
+  position:fixed;inset:0;z-index:0;pointer-events:none;
+  background:
+    radial-gradient(ellipse 60% 45% at 20% 25%,rgba(79,156,140,.10),transparent 55%),
+    radial-gradient(ellipse 55% 40% at 82% 65%,rgba(169,74,49,.14),transparent 55%),
+    radial-gradient(ellipse 45% 32% at 50% 95%,rgba(200,152,63,.13),transparent 55%);
+  animation:hazeDrift 40s ease-in-out infinite alternate;
+}
+@keyframes hazeDrift{from{transform:scale(1) translate(0,0);}to{transform:scale(1.05) translate(-1.5%,1%);}}
+
+.parallax-layer{position:fixed;inset:0;pointer-events:none;will-change:transform;}
+#glim-far{z-index:1;}
+#glim-mid{z-index:2;}
+#glim-near{z-index:3;}
+
+.skyline{position:fixed;left:0;right:0;bottom:0;z-index:2;pointer-events:none;opacity:.5;height:14vh;min-height:90px;}
+.skyline svg{width:100%;height:100%;display:block;}
+
+.vignette{position:fixed;inset:0;z-index:7;pointer-events:none;background:radial-gradient(ellipse at 50% 45%,transparent 52%,rgba(0,0,0,.72) 100%);}
+.grain{position:fixed;inset:0;z-index:6;pointer-events:none;opacity:.3;background-image:repeating-linear-gradient(0deg,rgba(255,255,255,.012) 0,transparent 1px,transparent 2px,rgba(255,255,255,.012) 3px);}
+
+.motes{position:fixed;inset:0;z-index:4;pointer-events:none;overflow:hidden;}
+.mp{position:absolute;bottom:-3%;border-radius:50%;background:var(--copper-p);box-shadow:0 0 7px 2px rgba(240,205,130,.55);opacity:0;animation:moteRise linear infinite;}
+@keyframes moteRise{0%{opacity:0;transform:translateY(0) translateX(0);}10%{opacity:.9;}88%{opacity:.3;}100%{opacity:0;transform:translateY(-108vh) translateX(var(--d,20px));}}
+
+/* wheel icon */
+.ck{width:1em;height:1em;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;}
+.ck svg{width:100%;height:100%;display:block;}
+.ck.spin svg{animation:spin 3.4s linear infinite;}
+@keyframes spin{to{transform:rotate(360deg);}}
+@keyframes flicker{0%,100%{filter:drop-shadow(0 0 7px rgba(200,152,63,.55));}45%{filter:drop-shadow(0 0 16px rgba(200,152,63,.95));}55%{filter:drop-shadow(0 0 5px rgba(200,152,63,.3));}78%{filter:drop-shadow(0 0 12px rgba(200,152,63,.75));}}
+
+/* ══ GATE — the copper plate ══ */
+#gate{position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;overflow:hidden;background:radial-gradient(circle at 50% 42%,#191410 0%,#0D0B08 55%,#040404 100%);transition:opacity 1s,visibility 1s;}
+#gate.sinking{animation:gateSink 1s ease forwards;}
+@keyframes gateSink{0%{opacity:1;filter:blur(0) brightness(1);transform:scale(1);}100%{opacity:0;filter:blur(9px) brightness(.55);transform:scale(1.045);visibility:hidden;}}
+#gate.hidden{opacity:0;visibility:hidden;pointer-events:none;}
+.gate-glim{position:absolute;inset:0;}
+.gstar{position:absolute;border-radius:50%;background:#fff;animation:twinkle linear infinite;}
+@keyframes twinkle{0%,100%{opacity:.06;}50%{opacity:.72;}}
+.gate-rays{position:absolute;width:150vmax;height:150vmax;left:50%;top:50%;transform:translate(-50%,-50%);background:conic-gradient(from 0deg,transparent 0deg,rgba(200,152,63,.05) 3deg,transparent 6deg,transparent 17deg,rgba(169,74,49,.035) 21deg,transparent 25deg);animation:rotRays 120s linear infinite;pointer-events:none;}
+@keyframes rotRays{to{transform:translate(-50%,-50%) rotate(360deg);}}
+.gate-ring{position:absolute;border-radius:50%;animation:ringPulse 7.5s ease-in-out infinite;}
+.gr1{width:min(700px,92vw);height:min(700px,92vw);border:1px solid rgba(200,152,63,.17);}
+.gr2{width:min(880px,102vw);height:min(880px,102vw);border:1px solid rgba(169,74,49,.13);animation-delay:2s;}
+.gr3{width:min(540px,76vw);height:min(540px,76vw);border:1px dashed rgba(200,152,63,.1);animation-delay:1s;}
+@keyframes ringPulse{0%,100%{transform:scale(1);opacity:.4;}50%{transform:scale(1.045);opacity:.88;}}
+
+.gate-plate{position:relative;z-index:10;width:min(600px,92vw);text-align:center;padding:3rem 2.4rem 2.6rem;border-radius:6px;background:linear-gradient(165deg,rgba(34,26,20,.72),rgba(14,11,9,.7));border:1px solid rgba(200,152,63,.22);box-shadow:inset 0 0 60px rgba(0,0,0,.4),0 30px 80px rgba(0,0,0,.55);}
+.gate-wheel{width:96px;height:96px;margin:0 auto 1.2rem;color:var(--copper-b);animation:flicker 3.4s ease-in-out infinite;}
+.gate-wheel svg{animation:spin 22s linear infinite;}
+.gate-eyebrow{font-family:'Space Mono',monospace;font-size:.7rem;letter-spacing:.26em;text-transform:uppercase;color:var(--copper-b);margin-bottom:.75rem;opacity:.9;}
+.gate-title{font-family:'Fraunces',serif;font-optical-sizing:auto;font-size:clamp(2.3rem,6.3vw,3.5rem);color:var(--parchment);line-height:1.06;margin:0 0 .35rem;text-shadow:0 0 40px rgba(200,152,63,.16);}
+.gate-title em{font-style:italic;font-family:'Fraunces',serif;font-weight:500;color:var(--terracotta-g);}
+.gate-deva{font-family:'Noto Serif Devanagari',serif;font-size:1rem;color:var(--copper-p);opacity:.8;margin:0 0 .9rem;letter-spacing:.02em;}
+.gate-sub{font-family:'Literata',serif;font-style:italic;font-size:1.1rem;color:var(--copper-p);opacity:.85;margin:0 0 .4rem;}
+.gate-tagline{font-size:.84rem;color:var(--parchment-d);margin:0 0 2rem;opacity:.72;font-style:italic;}
+.gate-form{display:flex;flex-direction:column;gap:1rem;align-items:center;}
+.gate-input-wrap{width:100%;max-width:400px;}
+#nameInput{width:100%;background:rgba(255,255,255,.03);border:1px solid var(--lineb);border-radius:3px;color:var(--parchment);font-family:'Literata',serif;font-size:1.5rem;text-align:center;padding:.85rem 1rem .95rem;outline:none;transition:box-shadow .25s,border-color .25s;letter-spacing:.02em;}
+#nameInput:focus{border-color:var(--copper-b);box-shadow:0 0 0 4px rgba(200,152,63,.12),0 0 30px rgba(200,152,63,.16);}
+#nameInput::placeholder{color:rgba(239,230,211,.32);font-style:italic;}
+.gate-preview{font-family:'Space Mono',monospace;font-size:.75rem;color:var(--parchment-d);min-height:1.3em;letter-spacing:.03em;}
+.gate-preview strong{color:var(--copper-b);font-weight:700;}
+.gate-enter{margin-top:.2rem;background:linear-gradient(135deg,var(--terracotta-b),var(--terracotta));color:#1A0A05;border:none;border-radius:4px;font-family:'Space Mono',monospace;font-size:.83rem;letter-spacing:.13em;text-transform:uppercase;padding:1rem 2.6rem;box-shadow:0 4px 22px rgba(217,122,82,.32);transition:transform .2s,box-shadow .2s;}
+.gate-enter:hover{transform:translateY(-3px);box-shadow:0 8px 32px rgba(217,122,82,.5);}
+.gate-credit{font-family:'Space Mono',monospace;font-size:.64rem;letter-spacing:.18em;text-transform:uppercase;color:var(--parchment-d);margin-top:1.7rem;opacity:.6;}
+
+/* ── WELCOME POPUP ── */
+#welcomePopup{position:fixed;inset:0;z-index:300;display:none;align-items:center;justify-content:center;background:rgba(4,3,2,.82);backdrop-filter:blur(6px);padding:1.5rem;}
+#welcomePopup.visible{display:flex;animation:wpFade .4s ease;}
+@keyframes wpFade{from{opacity:0;}to{opacity:1;}}
+.wp-card{position:relative;width:min(520px,100%);text-align:center;padding:2.5rem 2.1rem 2.1rem;border-radius:8px;border:1px solid var(--lineb);background:linear-gradient(165deg,rgba(34,26,20,.96),rgba(10,8,6,.98));box-shadow:0 24px 70px rgba(0,0,0,.65),0 0 0 1px rgba(200,152,63,.08);animation:wpRise .5s ease;}
+@keyframes wpRise{from{opacity:0;transform:translateY(18px) scale(.96);}to{opacity:1;transform:translateY(0) scale(1);}}
+.wp-card::before{content:"";position:absolute;inset:0;border-radius:8px;background:radial-gradient(circle at 50% 0%,rgba(200,152,63,.1),transparent 60%);pointer-events:none;}
+.wp-wheel{width:52px;height:52px;margin:0 auto 1.05rem;color:var(--copper-b);animation:flicker 3.4s ease-in-out infinite;}
+.wp-wheel svg{animation:spin 15s linear infinite;}
+.wp-greet{font-family:'Fraunces',serif;font-size:1.45rem;color:var(--parchment);margin:0 0 .3rem;}
+.wp-greet strong{color:var(--copper-b);}
+.wp-sub{font-family:'Space Mono',monospace;font-size:.64rem;letter-spacing:.15em;text-transform:uppercase;color:var(--parchment-d);margin-bottom:1.5rem;}
+.wp-quote{font-family:'Literata',serif;font-style:italic;font-size:1.22rem;line-height:1.6;color:var(--copper-p);margin:0 0 .75rem;position:relative;padding:0 .4rem;}
+.wp-quote::before{content:"\201C";color:var(--terracotta-b);opacity:.4;font-size:1.55em;position:absolute;left:-.5rem;top:-.3rem;}
+.wp-attr{font-family:'Space Mono',monospace;font-size:.7rem;letter-spacing:.06em;color:var(--parchment-d);margin-bottom:1.7rem;}
+.wp-attr::before{content:"— ";}
+.wp-continue{background:linear-gradient(135deg,var(--terracotta-b),var(--terracotta));color:#1A0A05;border:none;border-radius:5px;font-family:'Space Mono',monospace;font-size:.76rem;letter-spacing:.11em;text-transform:uppercase;padding:.82rem 2.1rem;box-shadow:0 4px 18px rgba(217,122,82,.32);transition:transform .2s,box-shadow .2s;}
+.wp-continue:hover{transform:translateY(-2px);box-shadow:0 8px 26px rgba(217,122,82,.48);}
+.wp-credit{margin-top:1.5rem;display:inline-block;font-family:'Space Mono',monospace;font-size:.63rem;letter-spacing:.13em;text-transform:uppercase;color:var(--night);background:var(--copper-b);padding:.34rem .95rem;border-radius:12px;font-weight:700;}
+
+/* ══ SITE SHELL ══ */
+#site{position:relative;z-index:8;display:none;}
+
+/* ── HEADER ── */
+header.top{
+  border-bottom:1px solid var(--line);
+  padding:.85rem 4vw;
+  display:grid;
+  grid-template-columns:auto minmax(0,1fr) auto;
+  align-items:center;
+  gap:1rem;
+  position:sticky;top:0;z-index:50;
+  background:rgba(14,16,22,.9);backdrop-filter:blur(12px);
+}
+@media(max-width:680px){
+  header.top{grid-template-columns:auto auto;padding:.7rem 4vw;gap:.6rem;}
+  nav.nav-links{display:none;}
+  .greeting-line{display:none;}
+}
+.brand{display:flex;align-items:center;gap:.6rem;}
+.brand .ck{width:1.5rem;height:1.5rem;color:var(--terracotta-b);}
+.brand-text{display:flex;flex-direction:column;line-height:1.05;}
+.brand-name{font-family:'Fraunces',serif;font-weight:700;font-size:1.08rem;letter-spacing:.01em;}
+.brand-tag{font-family:'Space Mono',monospace;font-size:.55rem;letter-spacing:.15em;color:var(--terracotta-b);text-transform:uppercase;}
+nav.nav-links{display:flex;justify-content:center;gap:1.4rem;}
+nav.nav-links a{font-family:'Space Mono',monospace;font-size:.65rem;letter-spacing:.1em;text-transform:uppercase;color:var(--parchment-d);transition:color .2s;}
+nav.nav-links a:hover{color:var(--copper-b);}
+.header-right{display:flex;flex-direction:column;align-items:flex-end;gap:.25rem;}
+.greeting-line{font-family:'Space Mono',monospace;font-size:.7rem;color:var(--parchment-d);}
+.greeting-line strong{color:var(--copper-b);font-size:.8rem;}
+.clock-block{display:flex;flex-direction:column;align-items:flex-end;}
+.clock-time{font-family:'Space Mono',monospace;font-size:1.08rem;font-weight:700;color:var(--copper-b);letter-spacing:.05em;line-height:1;}
+.clock-date{font-family:'Space Mono',monospace;font-size:.57rem;color:var(--parchment-d);letter-spacing:.05em;text-transform:uppercase;margin-top:.1rem;}
+
+/* ── TICKER ── */
+.ticker-wrap{border-bottom:1px solid var(--line);background:rgba(12,8,4,.7);padding:.5rem 4vw;display:flex;align-items:center;gap:.8rem;overflow:hidden;}
+.ticker-label{font-family:'Space Mono',monospace;font-size:.58rem;letter-spacing:.13em;text-transform:uppercase;color:var(--terracotta-b);white-space:nowrap;flex-shrink:0;display:flex;align-items:center;gap:.35rem;}
+.ticker-dot{width:7px;height:7px;border-radius:50%;background:var(--terracotta-b);animation:blink 1.3s ease-in-out infinite;}
+@keyframes blink{0%,100%{opacity:1;}50%{opacity:.15;}}
+.ticker-events{flex:1;position:relative;height:1.4rem;overflow:hidden;}
+.ticker-item{position:absolute;inset:0;display:flex;align-items:center;font-size:.81rem;color:var(--parchment-d);cursor:pointer;white-space:nowrap;opacity:0;transition:opacity .65s ease;padding:0 .15rem;}
+.ticker-item:hover{color:var(--copper-b);}
+.ticker-item.visible{opacity:1;}
+.ticker-item .yr{font-family:'Space Mono',monospace;font-size:.68rem;color:var(--terracotta-b);margin-right:.45rem;flex-shrink:0;}
+
+/* ── HERO ── */
+.hero{padding:4.5rem 5vw 2rem;max-width:1100px;margin:0 auto;text-align:center;}
+.hero-eyebrow{font-family:'Space Mono',monospace;font-size:.72rem;letter-spacing:.25em;text-transform:uppercase;color:var(--terracotta-b);margin-bottom:1rem;}
+.hero h1{font-size:clamp(2.2rem,5.6vw,4.3rem);margin:0 0 1rem;color:var(--parchment);line-height:1.08;}
+.hero h1 em{font-style:italic;font-family:'Fraunces',serif;font-weight:500;color:var(--copper-b);}
+.hero-lede{font-size:1.1rem;max-width:660px;margin:0 auto 2.2rem;color:var(--mist);line-height:1.72;}
+.stats-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem;max-width:520px;margin:0 auto 3rem;}
+@media(min-width:600px){.stats-row{grid-template-columns:repeat(4,minmax(0,1fr));max-width:700px;}}
+.stat-pill{display:flex;flex-direction:column;align-items:center;gap:.2rem;font-family:'Space Mono',monospace;font-size:.66rem;color:var(--parchment-d);border:1px solid var(--lineb);padding:.7rem .5rem;border-radius:6px;background:rgba(200,152,63,.04);}
+.stat-pill .num{font-size:1.18rem;font-weight:700;color:var(--copper-b);font-family:'Fraunces',serif;}
+
+/* ── GATEWAY ── */
+.gateway{padding:0 5vw 4rem;max-width:1100px;margin:0 auto;}
+.gw-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.2rem;}
+@media(max-width:700px){.gw-grid{grid-template-columns:1fr;}}
+.gw-card{position:relative;text-align:left;padding:1.8rem 1.6rem 1.7rem;border-radius:5px;cursor:pointer;overflow:hidden;border:1px solid var(--line);background:linear-gradient(158deg,rgba(255,255,255,.035),rgba(255,255,255,.008));transition:transform .3s,border-color .3s,box-shadow .3s;}
+.gw-card::before{content:"";position:absolute;inset:0;opacity:0;transition:opacity .35s;}
+.gw-card:hover{transform:translateY(-6px);border-color:var(--lineb);box-shadow:0 18px 44px rgba(0,0,0,.55);}
+.gw-card:hover::before{opacity:1;}
+.gw-card.active{border-color:var(--copper-b);box-shadow:0 0 0 1px rgba(200,152,63,.3),0 16px 40px rgba(0,0,0,.6);}
+.gw-card.c-era::before{background:radial-gradient(circle at 25% 0%,rgba(169,74,49,.2),transparent 65%);}
+.gw-card.c-topic::before{background:radial-gradient(circle at 25% 0%,rgba(138,101,38,.22),transparent 65%);}
+.gw-card.c-date::before{background:radial-gradient(circle at 25% 0%,rgba(79,156,140,.2),transparent 65%);}
+.gw-badge{display:inline-flex;align-items:center;gap:.35rem;font-family:'Space Mono',monospace;font-size:.58rem;letter-spacing:.12em;text-transform:uppercase;padding:.26rem .68rem;border-radius:16px;margin-bottom:.9rem;}
+.c-era .gw-badge{background:rgba(169,74,49,.2);color:var(--terracotta-b);border:1px solid rgba(169,74,49,.3);}
+.c-topic .gw-badge{background:rgba(138,101,38,.22);color:var(--copper-b);border:1px solid rgba(138,101,38,.32);}
+.c-date .gw-badge{background:rgba(79,156,140,.2);color:var(--patina);border:1px solid rgba(79,156,140,.3);}
+.gw-icon-big{width:50px;height:50px;margin-bottom:1rem;}
+.gw-icon-big svg{width:100%;height:100%;}
+.c-era .gw-icon-big{color:var(--terracotta-b);}
+.c-topic .gw-icon-big{color:var(--copper-b);}
+.c-date .gw-icon-big{color:var(--patina);}
+.gw-title{font-family:'Fraunces',serif;font-size:1.2rem;color:var(--parchment);margin:0 0 .5rem;letter-spacing:0;}
+.gw-desc{font-size:.92rem;color:var(--parchment-d);line-height:1.56;margin:0 0 1rem;}
+.gw-pills{display:flex;flex-wrap:wrap;gap:.38rem;}
+.gw-pill{font-family:'Space Mono',monospace;font-size:.58rem;padding:.2rem .55rem;border-radius:10px;border:1px solid rgba(255,255,255,.1);color:var(--parchment-d);}
+.gw-arrow{position:absolute;bottom:1.4rem;right:1.5rem;font-size:1.2rem;opacity:.3;transition:opacity .2s,transform .2s;}
+.gw-card:hover .gw-arrow{opacity:.8;transform:translateX(3px);}
+
+/* ── SEARCH PANEL ── */
+.search-panel{margin-top:1.6rem;display:none;border:1px solid var(--lineb);border-radius:6px;padding:1.8rem 2rem;background:linear-gradient(158deg,rgba(255,255,255,.04),rgba(255,255,255,.012));animation:panelRise .38s ease;}
+.search-panel.visible{display:block;}
+@keyframes panelRise{from{opacity:0;transform:translateY(-10px);}to{opacity:1;transform:translateY(0);}}
+.sp-label{font-family:'Space Mono',monospace;font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--copper-b);margin-bottom:1rem;}
+.sp-row{display:flex;gap:.7rem;}
+@media(max-width:600px){.sp-row{flex-direction:column;}}
+#queryInput{flex:1;font-family:'Literata',serif;font-size:1.08rem;padding:.9rem 1.1rem;border:1px solid var(--line);border-radius:4px;background:rgba(0,0,0,.4);color:var(--parchment);outline:none;transition:border-color .2s;}
+#queryInput:focus{border-color:var(--copper-b);}
+#queryInput::placeholder{color:var(--parchment-d);opacity:.55;}
+.go-btn{background:linear-gradient(135deg,var(--terracotta-b),var(--terracotta));color:#1A0A05;border:none;border-radius:4px;padding:.9rem 1.7rem;font-family:'Space Mono',monospace;font-size:.74rem;letter-spacing:.1em;text-transform:uppercase;display:flex;align-items:center;gap:.5rem;box-shadow:0 4px 18px rgba(217,122,82,.28);transition:transform .2s,box-shadow .2s;white-space:nowrap;}
+.go-btn:hover{transform:translateY(-2px);box-shadow:0 8px 26px rgba(217,122,82,.45);}
+.go-btn:disabled{opacity:.5;cursor:wait;transform:none;}
+.chip-row{margin-top:.9rem;display:flex;gap:.45rem;flex-wrap:wrap;}
+.chip{font-size:.79rem;padding:.35rem .8rem;border:1px solid var(--line);background:rgba(255,255,255,.02);border-radius:16px;color:var(--parchment-d);font-family:'Literata',serif;transition:all .17s;}
+.chip:hover{border-color:var(--copper-b);color:var(--copper-b);background:rgba(200,152,63,.07);}
+#resultArea{margin-top:1.6rem;}
+.loading-row{display:flex;align-items:center;gap:.9rem;font-family:'Space Mono',monospace;font-size:.86rem;color:var(--copper-b);padding:2rem 0;}
+.loading-row .ck{width:1.4rem;height:1.4rem;}
+.error-box{border:1px solid var(--terracotta);background:rgba(169,74,49,.09);border-radius:6px;padding:1.2rem 1.4rem;font-size:.94rem;color:#F0B49E;}
+
+/* ── RESULT ── */
+.scroll-result{animation:rise .42s ease;}
+@keyframes rise{from{opacity:0;transform:translateY(12px);}to{opacity:1;transform:translateY(0);}}
+.res-header{margin-bottom:1.5rem;padding-bottom:1.3rem;border-bottom:1px solid var(--line);}
+.res-header h3{font-family:'Fraunces',serif;font-size:1.8rem;color:var(--parchment);margin:0 0 .4rem;line-height:1.16;}
+.res-period{font-family:'Space Mono',monospace;font-size:.68rem;color:var(--terracotta-b);letter-spacing:.07em;text-transform:uppercase;}
+.res-badge{display:inline-flex;align-items:center;gap:.4rem;font-family:'Space Mono',monospace;font-size:.62rem;letter-spacing:.11em;text-transform:uppercase;padding:.28rem .75rem;border-radius:16px;background:rgba(200,152,63,.12);border:1px solid rgba(200,152,63,.25);color:var(--copper-b);margin-top:.55rem;}
+.res-body{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:2rem;}
+@media(max-width:820px){.res-body{grid-template-columns:1fr;}}
+.res-section{margin-bottom:1.8rem;}
+.res-section-head{display:flex;align-items:center;gap:.6rem;margin-bottom:.75rem;}
+.sec-icon{width:20px;height:20px;flex-shrink:0;}
+.res-section-head h4{font-family:'Fraunces',serif;font-size:.9rem;color:var(--copper-b);letter-spacing:.03em;text-transform:uppercase;}
+.res-section p{font-size:1rem;line-height:1.82;color:var(--parchment);margin-bottom:.8rem;}
+.res-section ul{padding-left:1.1rem;}
+.res-section li{margin-bottom:.55rem;line-height:1.68;color:var(--parchment);}
+.res-section li::marker{color:var(--copper-b);}
+.res-section strong{color:var(--copper-p);}
+.fact-divider{width:36px;height:2px;background:linear-gradient(90deg,var(--terracotta-b),transparent);margin:1.4rem 0;}
+.sidebar-img{border-radius:5px;overflow:hidden;border:1px solid var(--line);margin-bottom:1.1rem;position:relative;}
+.sidebar-img img{width:100%;display:block;}
+.sidebar-img .img-cap{position:absolute;bottom:0;left:0;right:0;background:linear-gradient(transparent,rgba(0,0,0,.78));padding:.55rem .75rem;font-size:.68rem;color:var(--parchment-d);font-family:'Space Mono',monospace;}
+.facts-box{background:rgba(255,255,255,.024);border:1px solid var(--line);border-radius:5px;padding:1rem 1.15rem;margin-bottom:1.1rem;}
+.facts-box-head{font-family:'Space Mono',monospace;font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;color:var(--terracotta-b);margin-bottom:.75rem;}
+.fact-row{display:flex;justify-content:space-between;align-items:flex-start;gap:.5rem;padding:.44rem 0;border-bottom:1px solid var(--line);font-size:.83rem;}
+.fact-row:last-child{border-bottom:none;}
+.fl{color:var(--parchment-d);}
+.fv{color:var(--parchment);text-align:right;font-weight:500;max-width:58%;}
+.related-box{background:rgba(255,255,255,.018);border:1px solid var(--line);border-radius:5px;padding:.9rem 1.1rem;}
+.related-box-head{font-family:'Space Mono',monospace;font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;color:var(--copper-b);margin-bottom:.7rem;}
+.related-item{display:flex;align-items:center;gap:.45rem;padding:.4rem 0;border-bottom:1px solid var(--line);font-size:.85rem;color:var(--parchment-d);cursor:pointer;transition:color .2s;}
+.related-item:last-child{border-bottom:none;}
+.related-item:hover{color:var(--copper-b);}
+.related-item::before{content:"→";color:var(--terracotta-b);font-size:.7rem;flex-shrink:0;}
+.source-link{display:block;margin-top:.9rem;font-family:'Space Mono',monospace;font-size:.66rem;color:var(--parchment-d);border:1px solid var(--line);border-radius:4px;padding:.55rem .85rem;transition:border-color .2s,color .2s;}
+.source-link:hover{border-color:var(--terracotta-b);color:var(--terracotta-b);}
+
+/* ── TIMELINE SECTION ── */
+.section{padding:4rem 5vw;max-width:1100px;margin:0 auto;}
+.section-head{text-align:center;margin-bottom:2.4rem;}
+.section-head .ey{font-family:'Space Mono',monospace;font-size:.7rem;letter-spacing:.22em;text-transform:uppercase;color:var(--terracotta-b);margin-bottom:.55rem;}
+.section-head h2{font-size:clamp(1.85rem,3.8vw,2.7rem);color:var(--parchment);margin:0;}
+.section-head p{color:var(--parchment-d);max-width:520px;margin:.65rem auto 0;font-size:.97rem;}
+.era-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1.15rem;}
+.era-card{background:linear-gradient(158deg,rgba(255,255,255,.034),rgba(255,255,255,.008));border:1px solid var(--line);border-radius:5px;padding:1.4rem 1.5rem;cursor:pointer;transition:transform .24s,border-color .24s,box-shadow .24s;position:relative;overflow:hidden;}
+.era-card::after{content:"";position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--terracotta-b),transparent);opacity:0;transition:opacity .3s;}
+.era-card:hover{transform:translateY(-5px);border-color:var(--lineb);box-shadow:0 12px 32px rgba(0,0,0,.44);}
+.era-card:hover::after{opacity:1;}
+.era-range{font-family:'Space Mono',monospace;font-size:.65rem;color:var(--terracotta-b);letter-spacing:.06em;margin-bottom:.38rem;}
+.era-title-c{font-family:'Fraunces',serif;font-size:1.08rem;color:var(--parchment);margin:0 0 .45rem;line-height:1.3;}
+.era-blurb{color:var(--parchment-d);font-size:.87rem;line-height:1.55;margin:0 0 .75rem;}
+.era-tags{display:flex;gap:.35rem;flex-wrap:wrap;}
+.era-tags span{font-size:.62rem;font-family:'Space Mono',monospace;color:var(--copper-b);border:1px solid rgba(200,152,63,.22);padding:.16rem .46rem;border-radius:3px;}
+
+/* ── BOTTOM DECORATION BAND ── */
+.bottom-deco{
+  background:linear-gradient(180deg,transparent,rgba(169,74,49,.06) 40%,rgba(200,152,63,.04) 100%);
+  border-top:1px solid var(--line);
+  padding:3rem 5vw 2rem;
+  text-align:center;
+  position:relative;
+  overflow:hidden;
+}
+.bottom-deco::before{
+  content:"";position:absolute;inset:0;
+  background:radial-gradient(ellipse 80% 60% at 50% 100%,rgba(79,156,140,.1),transparent 70%);
+}
+.deco-quote{
+  font-family:'Literata',serif;font-style:italic;font-size:clamp(1.08rem,2.9vw,1.5rem);
+  color:var(--copper-p);opacity:.85;max-width:680px;margin:0 auto 1.5rem;line-height:1.65;position:relative;z-index:1;
+}
+.deco-quote::before{content:"\201C";font-size:3em;color:var(--terracotta-b);opacity:.35;position:absolute;top:-.4em;left:-.2em;line-height:1;}
+.deco-attr{font-family:'Space Mono',monospace;font-size:.68rem;letter-spacing:.15em;text-transform:uppercase;color:var(--parchment-d);opacity:.7;margin-bottom:2.5rem;position:relative;z-index:1;}
+
+.deco-emblems{display:flex;justify-content:center;gap:2.5rem;flex-wrap:wrap;margin-bottom:2rem;position:relative;z-index:1;}
+.deco-emblem{display:flex;flex-direction:column;align-items:center;gap:.5rem;opacity:.65;transition:opacity .2s;}
+.deco-emblem:hover{opacity:1;}
+.deco-emblem .icon{width:36px;height:36px;color:var(--copper-b);}
+.deco-emblem .icon svg{width:100%;height:100%;}
+.deco-emblem span{font-family:'Space Mono',monospace;font-size:.56rem;letter-spacing:.11em;text-transform:uppercase;color:var(--parchment-d);}
+
+.deco-divider{
+  width:200px;height:1px;background:linear-gradient(90deg,transparent,var(--copper-b),transparent);
+  margin:0 auto 2rem;position:relative;z-index:1;
+}
+
+/* ── FOOTER ── */
+footer{border-top:1px solid var(--line);padding:2rem 5vw 2.5rem;text-align:center;font-family:'Space Mono',monospace;font-size:.68rem;color:var(--parchment-d);}
+footer .ck{width:1.1rem;height:1.1rem;margin:0 auto .65rem;color:var(--copper);}
+.footer-credit{display:inline-block;margin-top:.85rem;letter-spacing:.18em;text-transform:uppercase;font-size:.68rem;color:var(--copper-b);}
+.footer-copy{display:block;margin-top:.5rem;letter-spacing:.06em;font-size:.64rem;color:var(--parchment-d);opacity:.75;}
+</style>
+</head>
+<body>
+
+<!-- backdrop -->
+<canvas id="dawn-canvas"></canvas>
+<div class="haze"></div>
+<div class="parallax-layer" id="glim-far"></div>
+<div class="parallax-layer" id="glim-mid"></div>
+<div class="parallax-layer" id="glim-near"></div>
+<div class="motes" id="motes"></div>
+<div class="skyline"><svg viewBox="0 0 1600 200" preserveAspectRatio="xMidYMax slice" xmlns="http://www.w3.org/2000/svg">
+  <g fill="#000000" opacity="1">
+    <path d="M0 200 L0 150 L40 150 L40 120 L60 90 L80 120 L80 150 L130 150 L130 100 L150 60 L170 100 L170 150 L230 150 L230 110 L250 75 L270 110 L270 150 L330 150 L330 70 L360 30 L390 70 L390 150 L460 150 L460 115 L480 80 L500 115 L500 150 L560 150 L560 95 L580 65 L600 95 L600 150 L670 150 L670 55 L705 10 L740 55 L740 150 L810 150 L810 105 L830 75 L850 105 L850 150 L910 150 L910 90 L935 55 L960 90 L960 150 L1030 150 L1030 65 L1060 25 L1090 65 L1090 150 L1160 150 L1160 115 L1180 85 L1200 115 L1200 150 L1260 150 L1260 100 L1285 65 L1310 100 L1310 150 L1380 150 L1380 75 L1410 35 L1440 75 L1440 150 L1500 150 L1500 120 L1520 95 L1540 120 L1540 150 L1600 150 L1600 200 Z" />
+  </g>
+</svg></div>
+<div class="grain"></div>
+<div class="vignette"></div>
+
+<!-- ══ GATE ══ -->
+<div id="gate">
+  <div class="gate-glim" id="gateGlim"></div>
+  <div class="gate-rays"></div>
+  <div class="gate-ring gr1"></div>
+  <div class="gate-ring gr2"></div>
+  <div class="gate-ring gr3"></div>
+  <div class="gate-plate riveted">
+    <div class="gate-wheel">
+      <svg viewBox="0 0 100 100" fill="none"><circle cx="50" cy="50" r="42" stroke="currentColor" stroke-width="2.4"/><circle cx="50" cy="50" r="6" fill="currentColor"/>
+      <g stroke="currentColor" stroke-width="1.7">
+        <line x1="50" y1="8" x2="50" y2="92"/><line x1="8" y1="50" x2="92" y2="50"/>
+        <line x1="20.6" y1="20.6" x2="79.4" y2="79.4"/><line x1="79.4" y1="20.6" x2="20.6" y2="79.4"/>
+        <line x1="50" y1="8" x2="50" y2="92" transform="rotate(22.5 50 50)"/>
+        <line x1="50" y1="8" x2="50" y2="92" transform="rotate(45 50 50)"/>
+        <line x1="50" y1="8" x2="50" y2="92" transform="rotate(67.5 50 50)"/>
+        <line x1="50" y1="8" x2="50" y2="92" transform="rotate(112.5 50 50)"/>
+        <line x1="50" y1="8" x2="50" y2="92" transform="rotate(135 50 50)"/>
+        <line x1="50" y1="8" x2="50" y2="92" transform="rotate(157.5 50 50)"/>
+      </g>
+      <g fill="currentColor">
+        <circle cx="50" cy="8" r="2.6"/><circle cx="50" cy="92" r="2.6"/><circle cx="8" cy="50" r="2.6"/><circle cx="92" cy="50" r="2.6"/>
+        <circle cx="20.6" cy="20.6" r="2.2"/><circle cx="79.4" cy="79.4" r="2.2"/><circle cx="79.4" cy="20.6" r="2.2"/><circle cx="20.6" cy="79.4" r="2.2"/>
+      </g></svg>
+    </div>
+    <div class="gate-eyebrow">A Chronicle in Copper &amp; Stone</div>
+    <h1 class="gate-title">Aryavart</h1>
+    <p class="gate-deva">आर्यावर्त</p>
+    <p class="gate-sub">The land remembers what its people forget.</p>
+    <p class="gate-tagline">Inscribe your name, and the plates shall part.</p>
+    <form class="gate-form" id="gateForm">
+      <div class="gate-input-wrap">
+        <input type="text" id="nameInput" placeholder="Your name…" autocomplete="off" maxlength="40" required>
+      </div>
+      <div class="gate-preview" id="gatePreview">&nbsp;</div>
+      <button type="submit" class="gate-enter">☀ Unlock the Archive</button>
+    </form>
+    <div class="gate-credit">✦ Designed by : Dipanshu Pandey ✦</div>
+  </div>
+</div>
+
+<!-- ══ WELCOME POPUP ══ -->
+<div id="welcomePopup">
+  <div class="wp-card riveted">
+    <div class="wp-wheel">
+      <svg viewBox="0 0 100 100" fill="none"><circle cx="50" cy="50" r="42" stroke="currentColor" stroke-width="2.6"/><circle cx="50" cy="50" r="6.5" fill="currentColor"/>
+      <g stroke="currentColor" stroke-width="1.8"><line x1="50" y1="8" x2="50" y2="92"/><line x1="8" y1="50" x2="92" y2="50"/><line x1="20.6" y1="20.6" x2="79.4" y2="79.4"/><line x1="79.4" y1="20.6" x2="20.6" y2="79.4"/></g>
+      <g fill="currentColor"><circle cx="50" cy="8" r="2.6"/><circle cx="50" cy="92" r="2.6"/><circle cx="8" cy="50" r="2.6"/><circle cx="92" cy="50" r="2.6"/></g></svg>
+    </div>
+    <div class="wp-greet">Welcome, <strong id="wpName">Traveller</strong></div>
+    <div class="wp-sub">The Archive Has Opened Its Plates</div>
+    <p class="wp-quote" id="wpQuote">Loading…</p>
+    <p class="wp-attr" id="wpAttr"></p>
+    <button class="wp-continue" id="wpContinue">Step Inside →</button>
+    <br>
+    <span class="wp-credit">Designed by : Dipanshu Pandey</span>
+  </div>
+</div>
+
+<!-- ══ SITE ══ -->
+<div id="site">
+
+  <header class="top">
+    <div class="brand">
+      <div class="ck spin">
+        <svg viewBox="0 0 100 100" fill="none"><circle cx="50" cy="50" r="42" stroke="currentColor" stroke-width="3"/><circle cx="50" cy="50" r="6" fill="currentColor"/>
+        <g stroke="currentColor" stroke-width="2"><line x1="50" y1="8" x2="50" y2="92"/><line x1="8" y1="50" x2="92" y2="50"/><line x1="20.6" y1="20.6" x2="79.4" y2="79.4"/><line x1="79.4" y1="20.6" x2="20.6" y2="79.4"/></g>
+        <g fill="currentColor"><circle cx="50" cy="8" r="2.4"/><circle cx="50" cy="92" r="2.4"/><circle cx="8" cy="50" r="2.4"/><circle cx="92" cy="50" r="2.4"/></g></svg>
+      </div>
+      <div class="brand-text">
+        <span class="brand-name">Aryavart</span>
+        <span class="brand-tag">Bhāratavarṣa · Remembered</span>
+      </div>
+    </div>
+
+    <nav class="nav-links">
+      <a href="#gateway-sec">Explore</a>
+      <a href="#timeline-sec">Timeline</a>
+      <a href="#bottom-deco">About</a>
+    </nav>
+
+    <div class="header-right">
+      <div class="greeting-line">Welcome, <strong id="greetingName">Traveller</strong></div>
+      <div class="clock-block">
+        <div class="clock-time" id="clockTime">00:00:00</div>
+        <div class="clock-date" id="clockDate">---</div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ticker -->
+  <div class="ticker-wrap">
+    <div class="ticker-label"><span class="ticker-dot"></span>This Day, Long Ago</div>
+    <div class="ticker-events" id="tickerEvents"></div>
+  </div>
+
+  <!-- hero -->
+  <section class="hero">
+    <div class="hero-eyebrow">The Plates Are Open</div>
+    <h1>Walk Through <em>5,000 Years</em> of Aryavart</h1>
+    <p class="hero-lede">From the baked brick of Harappa to the raised Tricolour — choose your path, and the archive opens a full inscription: origins, key figures, turning points, and what remains of it today.</p>
+    <div class="stats-row">
+      <div class="stat-pill"><span class="num">14</span>Ages</div>
+      <div class="stat-pill"><span class="num">5000+</span>Years</div>
+      <div class="stat-pill"><span class="num">∞</span>Subjects</div>
+      <div class="stat-pill"><span class="num">Live</span>Research</div>
+    </div>
+  </section>
+
+  <!-- gateway -->
+  <section class="gateway" id="gateway-sec">
+    <div class="gw-grid">
+      <button class="gw-card c-era riveted" data-mode="era" type="button">
+        <div class="gw-badge">🜂 Age Explorer</div>
+        <div class="gw-icon-big"><svg viewBox="0 0 52 52" fill="none"><path d="M6 44h40M10 44V24l16-12 16 12v20M18 44V30h16v14" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><path d="M24 20h4v4h-4z" fill="currentColor" opacity=".5"/></svg></div>
+        <h3 class="gw-title">Wander an Age</h3>
+        <p class="gw-desc">Step into any of the 14 great ages of the subcontinent, each unfolded into origins, rulers, and legacy.</p>
+        <div class="gw-pills"><span class="gw-pill">Maurya Empire</span><span class="gw-pill">Mughal Era</span><span class="gw-pill">Gupta Age</span></div>
+        <div class="gw-arrow">→</div>
+      </button>
+      <button class="gw-card c-topic riveted" data-mode="topic" type="button">
+        <div class="gw-badge">📜 Subject Search</div>
+        <div class="gw-icon-big"><svg viewBox="0 0 52 52" fill="none"><circle cx="22" cy="22" r="14" stroke="currentColor" stroke-width="2.4"/><line x1="32" y1="32" x2="45" y2="45" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><line x1="17" y1="22" x2="27" y2="22" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><line x1="22" y1="17" x2="22" y2="27" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></div>
+        <h3 class="gw-title">Seek a Subject</h3>
+        <p class="gw-desc">Name any ruler, battle, monument, or movement. You get the recorded history — not a TV serial's version of it.</p>
+        <div class="gw-pills"><span class="gw-pill">Chandragupta Maurya</span><span class="gw-pill">Battle of Plassey</span><span class="gw-pill">Rani Lakshmibai</span></div>
+        <div class="gw-arrow">→</div>
+      </button>
+      <button class="gw-card c-date riveted" data-mode="date" type="button">
+        <div class="gw-badge">📅 Date Lookup</div>
+        <div class="gw-icon-big"><svg viewBox="0 0 52 52" fill="none"><rect x="6" y="10" width="40" height="34" rx="3" stroke="currentColor" stroke-width="2.4"/><line x1="6" y1="20" x2="46" y2="20" stroke="currentColor" stroke-width="2.4"/><line x1="16" y1="6" x2="16" y2="14" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><line x1="36" y1="6" x2="36" y2="14" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><circle cx="18" cy="30" r="2" fill="currentColor" opacity=".6"/><circle cx="26" cy="30" r="2" fill="currentColor" opacity=".6"/><circle cx="34" cy="30" r="2" fill="currentColor" opacity=".6"/></svg></div>
+        <h3 class="gw-title">Find a Date</h3>
+        <p class="gw-desc">Enter any calendar date and surface every notable Indian-history event tied to it — battles, births, treaties.</p>
+        <div class="gw-pills"><span class="gw-pill">15 August 1947</span><span class="gw-pill">23 March 1931</span><span class="gw-pill">13 April 1919</span></div>
+        <div class="gw-arrow">→</div>
+      </button>
+    </div>
+    <div class="search-panel" id="searchPanel">
+      <div class="sp-label" id="panelLabel"></div>
+      <div class="sp-row">
+        <input type="text" id="queryInput" placeholder="">
+        <button class="go-btn" id="goBtn">
+          <span>Reveal</span>
+          <span class="ck spin" style="width:.95rem;height:.95rem;"><svg viewBox="0 0 100 100" fill="none"><circle cx="50" cy="50" r="44" stroke="currentColor" stroke-width="9"/></svg></span>
+        </button>
+      </div>
+      <div class="chip-row" id="chipRow"></div>
+      <div id="resultArea"></div>
+    </div>
+  </section>
+
+  <!-- timeline -->
+  <section class="section" id="timeline-sec">
+    <div class="section-head">
+      <div class="ey">The Long Inscription</div>
+      <h2>The Ages of Aryavart</h2>
+      <p>Choose any plate to open its full record — origins, key rulers, turning points, and what it left behind.</p>
+    </div>
+    <div class="era-grid" id="eraGrid"></div>
+  </section>
+
+  <!-- bottom decoration -->
+  <div class="bottom-deco" id="bottom-deco">
+    <div class="deco-quote">
+      Aryavart has fallen more times than it has been counted — and risen every time speaking a language older than the fall.
+    </div>
+    <div class="deco-attr">— A Principle of the Archive</div>
+    <div class="deco-emblems">
+      <div class="deco-emblem"><div class="icon"><svg viewBox="0 0 36 36" fill="none"><circle cx="18" cy="18" r="14" stroke="currentColor" stroke-width="1.8"/><circle cx="18" cy="18" r="3.4" fill="currentColor"/><g stroke="currentColor" stroke-width="1.3"><line x1="18" y1="4" x2="18" y2="32"/><line x1="4" y1="18" x2="32" y2="18"/><line x1="8" y1="8" x2="28" y2="28"/><line x1="28" y1="8" x2="8" y2="28"/></g></svg></div><span>Surya Chakra</span></div>
+      <div class="deco-emblem"><div class="icon"><svg viewBox="0 0 36 36" fill="none"><path d="M18 8c3 4 3 9 0 13-3-4-3-9 0-13z" stroke="currentColor" stroke-width="1.6"/><path d="M18 21c5-1 9 1 11 5-5 2-9 0-11-5z" stroke="currentColor" stroke-width="1.6"/><path d="M18 21c-5-1-9 1-11 5 5 2 9 0 11-5z" stroke="currentColor" stroke-width="1.6"/><path d="M18 21v9" stroke="currentColor" stroke-width="1.6"/></svg></div><span>The Lotus</span></div>
+      <div class="deco-emblem"><div class="icon"><svg viewBox="0 0 36 36" fill="none"><path d="M4 30h28M7 30V17l11-9 11 9v13M13 30V21h10v9" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></div><span>The Archive</span></div>
+    </div>
+    <div class="deco-divider"></div>
+    <div style="font-family:'Space Mono',monospace;font-size:.67rem;color:var(--parchment-d);opacity:.55;line-height:1.8;position:relative;z-index:1;">
+      3300 BCE · Indus Valley &nbsp;·&nbsp; 321 BCE · Maurya &nbsp;·&nbsp; 320 CE · Gupta &nbsp;·&nbsp; 1206 · Delhi Sultanate<br>
+      1526 · Mughal Empire &nbsp;·&nbsp; 1674 · Maratha &nbsp;·&nbsp; 1757 · Battle of Plassey &nbsp;·&nbsp; 1947 · Independence
+    </div>
+  </div>
+
+  <footer>
+    <div class="ck"><svg viewBox="0 0 100 100" fill="none"><circle cx="50" cy="50" r="42" stroke="currentColor" stroke-width="6"/><circle cx="50" cy="50" r="8" fill="currentColor"/></svg></div>
+    Aryavart — for those who read the earth to understand the sky above it.<br>
+    Research is drawn live from Wikipedia's open API. Verify critical facts against primary sources.
+    <div class="footer-credit">✦ Designed by : Dipanshu Pandey ✦</div>
+    <span class="footer-copy">© 2026 Dipanshu Pandey. All Rights Reserved.</span>
+  </footer>
+</div>
+
+<script>
+/* ══ PARALLAX GLIMMERS ══ */
+(function(){
+  const layers=[
+    {id:'glim-far',count:300,minSz:.5,maxSz:1.2,speed:.008,col:['#fff','#ffe8d0','#ffdca8']},
+    {id:'glim-mid',count:160,minSz:.8,maxSz:1.8,speed:.018,col:['#fff','#f0c878','#7fd6c4','#e0a888']},
+    {id:'glim-near',count:70,minSz:1.2,maxSz:2.8,speed:.035,col:['#fff','#f2d28a','#8fdcc8']},
+  ];
+  layers.forEach(({id,count,minSz,maxSz,speed,col})=>{
+    const el=document.getElementById(id);
+    const stars=[];
+    for(let i=0;i<count;i++){
+      const s=document.createElement('div');
+      const sz=minSz+Math.random()*(maxSz-minSz);
+      const c=col[Math.floor(Math.random()*col.length)];
+      const dur=2+Math.random()*5;
+      const del=Math.random()*6;
+      const op=.15+Math.random()*.7;
+      s.style.cssText=`position:absolute;border-radius:50%;width:${sz}px;height:${sz}px;background:${c};left:${Math.random()*100}%;top:${Math.random()*100}%;opacity:${op};box-shadow:0 0 ${sz*2}px ${c};animation:twinkleGlim ${dur}s ${del}s linear infinite;`;
+      el.appendChild(s);
+      stars.push({el:s});
+    }
+    el._stars=stars;el._speed=speed;
+  });
+  if(!document.getElementById('twinkle-kf')){
+    const st=document.createElement('style');st.id='twinkle-kf';
+    st.textContent='@keyframes twinkleGlim{0%,100%{opacity:.05;}50%{opacity:1;}}';
+    document.head.appendChild(st);
+  }
+  let lastY=0;
+  window.addEventListener('scroll',()=>{
+    const sy=window.scrollY;
+    const dy=sy-lastY;lastY=sy;
+    layers.forEach(({id,speed})=>{
+      const el=document.getElementById(id);
+      if(!el)return;
+      const cur=parseFloat(el.dataset.offset||0)+dy*speed;
+      el.dataset.offset=cur;
+      el.style.transform=`translateY(${-cur}px)`;
+    });
+  },{passive:true});
+  window.addEventListener('mousemove',e=>{
+    const cx=e.clientX/window.innerWidth-.5;
+    const cy=e.clientY/window.innerHeight-.5;
+    layers.forEach(({id,speed})=>{
+      const el=document.getElementById(id);
+      if(!el)return;
+      const curOff=parseFloat(el.dataset.offset||0);
+      el.style.transform=`translateY(${-curOff}px) translateX(${cx*speed*400}px) translateY(${cy*speed*200}px)`;
+    });
+  });
+})();
+
+/* ══ DUST MOTES ══ */
+(function(){
+  const w=document.getElementById('motes');
+  const n=window.innerWidth<600?12:26;
+  for(let i=0;i<n;i++){
+    const el=document.createElement('div');el.className='mp';
+    const sz=2+Math.random()*3;
+    el.style.cssText=`left:${Math.random()*100}vw;width:${sz}px;height:${sz}px;animation-duration:${10+Math.random()*13}s;animation-delay:-${Math.random()*17}s;`;
+    el.style.setProperty('--d',(Math.random()*70-35)+'px');
+    w.appendChild(el);
+  }
+})();
+
+/* ══ GATE GLIMMER ══ */
+(function(){
+  const w=document.getElementById('gateGlim');
+  for(let i=0;i<200;i++){
+    const s=document.createElement('div');s.className='gstar';
+    const sz=Math.random()*2.4;
+    const c=Math.random()>.85?'#f0c878':Math.random()>.7?'#8fdcc8':'#ffffff';
+    s.style.cssText=`position:absolute;left:${Math.random()*100}%;top:${Math.random()*100}%;width:${sz}px;height:${sz}px;background:${c};border-radius:50%;animation:twinkle ${1.5+Math.random()*4}s linear infinite;animation-delay:-${Math.random()*6}s;`;
+    w.appendChild(s);
+  }
+})();
+
+/* ══ ERA DATA ══ */
+const ERAS=[
+  {range:"c. 3300–1300 BCE",title:"Indus Valley Civilization",wiki:"Indus Valley Civilisation",blurb:"Planned cities with drainage, a script still undeciphered, and trade networks spanning Mesopotamia.",tags:["Harappa","Mohenjo-daro","Bronze Age"]},
+  {range:"c. 1500–600 BCE",title:"Vedic Period",wiki:"Vedic period",blurb:"Indo-Aryan migrations, composition of the Rigveda, and the roots of Hindu philosophy and ritual.",tags:["Rigveda","Janapadas","Varna system"]},
+  {range:"c. 600–321 BCE",title:"Mahajanapadas & New Faiths",wiki:"Maha Janapadas",blurb:"Sixteen great kingdoms compete as Buddha and Mahavira found Buddhism and Jainism.",tags:["Magadha","Buddhism","Jainism"]},
+  {range:"321–185 BCE",title:"Maurya Empire",wiki:"Maurya Empire",blurb:"Chandragupta unifies the subcontinent; Ashoka spreads dharma across Asia after the horror of Kalinga.",tags:["Chandragupta","Ashoka","Kalinga War"]},
+  {range:"c. 230 BCE–220 CE",title:"Satavahanas & Indo-Greeks",wiki:"Satavahana dynasty",blurb:"Deccan powers thrive; Gandhara blends Greek and Buddhist art; Silk Route trade booms.",tags:["Deccan","Gandhara","Silk Route"]},
+  {range:"320–550 CE",title:"Gupta Empire — Golden Age",wiki:"Gupta Empire",blurb:"Aryabhata invents zero, Kalidasa writes Shakuntala, and India reaches its classical literary peak.",tags:["Aryabhata","Kalidasa","Nalanda"]},
+  {range:"600–1200 CE",title:"Chola, Chalukya & Rajput Kingdoms",wiki:"Chola dynasty",blurb:"Chola naval power and temple architecture; Rajput clans in the west; Pala patronage of Buddhism.",tags:["Rajaraja Chola","Brihadeeswarar","Rajputs"]},
+  {range:"1206–1526 CE",title:"Delhi Sultanate",wiki:"Delhi Sultanate",blurb:"Five successive dynasties rule from Delhi, introducing Indo-Islamic architecture and centralized admin.",tags:["Qutb Minar","Alauddin Khilji","Lodi dynasty"]},
+  {range:"1336–1646 CE",title:"Vijayanagara Empire",wiki:"Vijayanagara Empire",blurb:"A great Hindu empire in the Deccan, with the glittering city of Hampi at its heart.",tags:["Hampi","Krishnadevaraya","Deccan wars"]},
+  {range:"1526–1857 CE",title:"Mughal Empire",wiki:"Mughal Empire",blurb:"Babur to Bahadur Shah II — Akbar's tolerance, Shah Jahan's Taj Mahal, Aurangzeb's expansion.",tags:["Akbar","Taj Mahal","Aurangzeb"]},
+  {range:"1674–1818 CE",title:"Maratha Empire",wiki:"Maratha Empire",blurb:"Shivaji's guerrilla genius grows into a pan-India power under the Peshwas.",tags:["Shivaji","Peshwas","Panipat 1761"]},
+  {range:"1757–1947 CE",title:"Colonial Era & British Raj",wiki:"British Raj",blurb:"From Plassey to the 1857 Revolt — railways and famine, the partition of Bengal, and freedom.",tags:["Plassey","Revolt 1857","Partition of Bengal"]},
+  {range:"1885–1947 CE",title:"Indian Freedom Struggle",wiki:"Indian independence movement",blurb:"Congress and League politics, Gandhi's Satyagraha, Bose's INA, Quit India, and Independence.",tags:["Gandhi","Quit India","Subhas Chandra Bose"]},
+  {range:"1947 CE–present",title:"Independent India",wiki:"Republic of India",blurb:"Partition's trauma, the Constitution of 1950, wars, 1991 liberalization, and the digital republic.",tags:["Constitution 1950","1991 Reforms","Republic"]}
+];
+
+/* ══ WELCOME QUOTES ══ */
+const QUOTES=[
+  {q:"You must be the change you wish to see in the world.",a:"Mahatma Gandhi"},
+  {q:"In a gentle way, you can shake the world.",a:"Mahatma Gandhi"},
+  {q:"Give me blood, and I shall give you freedom!",a:"Subhas Chandra Bose"},
+  {q:"Freedom is not worth having if it does not include the freedom to make mistakes.",a:"Mahatma Gandhi"},
+  {q:"Arise, awake, and stop not till the goal is reached.",a:"Swami Vivekananda"},
+  {q:"We are what our thoughts have made us; so take care about what you think.",a:"Swami Vivekananda"},
+  {q:"All the powers in the universe are already ours. It is we who have put our hands before our eyes and cry that it is dark.",a:"Swami Vivekananda"},
+  {q:"Sa vidya ya vimuktaye — That is true knowledge which liberates.",a:"Ancient Sanskrit Saying"},
+  {q:"Vasudhaiva Kutumbakam — The world is one family.",a:"The Maha Upanishad"},
+  {q:"The soul is neither born, and nor does it die.",a:"The Bhagavad Gita"},
+  {q:"You have the right to perform your actions, but you are not entitled to the fruits of your actions.",a:"The Bhagavad Gita"},
+  {q:"Whenever you have truth it must be given with love, or the message and the messenger will be rejected.",a:"Mahatma Gandhi"},
+  {q:"Where the mind is without fear and the head is held high.",a:"Rabindranath Tagore"},
+  {q:"It is the action, not the fruit of the action, that's important.",a:"The Bhagavad Gita"},
+  {q:"Inquilab Zindabad — Long live the revolution.",a:"Bhagat Singh"},
+  {q:"It is easy to kill individuals, but you cannot kill the ideas.",a:"Bhagat Singh"},
+  {q:"Educate, Agitate, Organize.",a:"Dr. B.R. Ambedkar"},
+  {q:"Cultivation of mind should be the ultimate aim of human existence.",a:"Dr. B.R. Ambedkar"},
+  {q:"Be the change you want to see, but never stop being yourself.",a:"A.P.J. Abdul Kalam"},
+  {q:"Dream, dream, dream. Dreams transform into thought, and thought results in action.",a:"A.P.J. Abdul Kalam"},
+  {q:"A nation that forgets its history has no future. Its past is not a burden — it is a beacon.",a:"A Principle of the Archive"},
+  {q:"Even the longest night ends in dawn — and Aryavart has seen many nights.",a:"A Principle of the Archive"},
+  {q:"Truth never damages a cause that is just.",a:"Mahatma Gandhi"},
+  {q:"Satyameva Jayate — Truth alone triumphs.",a:"Mundaka Upanishad, India's national motto"},
+  {q:"The brave alone shall inherit the earth.",a:"Swami Vivekananda"},
+];
+function randomQuote(){return QUOTES[Math.floor(Math.random()*QUOTES.length)];}
+
+const TICKS=[
+  {yr:"3300 BCE",t:"Indus Valley Civilization begins — one of Earth's earliest urban cultures"},
+  {yr:"599 BCE",t:"Mahavira is born in Vaishali — founder of modern Jainism"},
+  {yr:"563 BCE",t:"Siddhartha Gautama (Buddha) is born in Lumbini, Nepal"},
+  {yr:"327 BCE",t:"Alexander the Great invades northwestern India, reaching the Indus"},
+  {yr:"321 BCE",t:"Chandragupta Maurya founds the Maurya Empire, overthrowing the Nandas"},
+  {yr:"269 BCE",t:"Ashoka ascends to the Mauryan throne after a bloody succession war"},
+  {yr:"261 BCE",t:"Kalinga War — Ashoka witnesses 100,000 deaths and renounces violence forever"},
+  {yr:"185 BCE",t:"Pushyamitra Shunga overthrows the last Mauryan emperor, founding the Shunga dynasty"},
+  {yr:"320 CE",t:"Chandragupta I founds the Gupta Empire — beginning India's Golden Age"},
+  {yr:"476 CE",t:"Aryabhata is born — he will explain zero, pi, and the rotation of Earth"},
+  {yr:"606 CE",t:"Harsha Vardhana becomes King of Kanauj and unites much of North India"},
+  {yr:"712 CE",t:"Muhammad bin Qasim conquers Sindh — first Arab conquest of the subcontinent"},
+  {yr:"985 CE",t:"Rajaraja Chola I begins reign — builds the Brihadeeswarar Temple"},
+  {yr:"1192 CE",t:"Battle of Tarain — Muhammad of Ghor defeats Prithviraj Chauhan"},
+  {yr:"1206 CE",t:"Qutb ud-Din Aibak founds the Delhi Sultanate and begins the Qutb Minar"},
+  {yr:"1336 CE",t:"Vijayanagara Empire is founded — the last great Hindu empire of the south"},
+  {yr:"1498 CE",t:"Vasco da Gama reaches Calicut, opening the sea route from Europe to India"},
+  {yr:"1526 CE",t:"Babur defeats Ibrahim Lodi at Panipat — the Mughal Empire begins"},
+  {yr:"1556 CE",t:"Akbar the Great becomes Mughal Emperor at age 13 — his reign transforms India"},
+  {yr:"1600 CE",t:"British East India Company is founded with a charter from Queen Elizabeth I"},
+  {yr:"1627 CE",t:"Shivaji Maharaj is born — he will create the Maratha Empire from a mountain fort"},
+  {yr:"1658 CE",t:"Aurangzeb imprisons his father Shah Jahan and seizes the Mughal throne"},
+  {yr:"1680 CE",t:"Shivaji dies — but the Maratha confederacy he built will outlast the Mughals"},
+  {yr:"1739 CE",t:"Nadir Shah sacks Delhi and carries away the Peacock Throne and Koh-i-Noor"},
+  {yr:"1757 CE",t:"Battle of Plassey — Robert Clive defeats Siraj ud-Daulah, sealing British control"},
+  {yr:"1799 CE",t:"Tipu Sultan, the Tiger of Mysore, dies defending his capital Seringapatam"},
+  {yr:"1857 CE",t:"The Great Revolt of 1857 erupts — India's first organized war of independence"},
+  {yr:"1869 CE",t:"Mohandas Karamchand Gandhi is born in Porbandar, Gujarat"},
+  {yr:"1875 CE",t:"Dayananda Saraswati founds the Arya Samaj, igniting Hindu social reform"},
+  {yr:"1885 CE",t:"Indian National Congress is founded in Bombay with 72 delegates"},
+  {yr:"1897 CE",t:"Bal Gangadhar Tilak launches Shivaji Festival, turning history into protest"},
+  {yr:"1905 CE",t:"Partition of Bengal by Lord Curzon ignites the Swadeshi Movement"},
+  {yr:"1906 CE",t:"Muslim League is founded in Dhaka — reshaping Indian political destiny"},
+  {yr:"1915 CE",t:"Gandhi returns to India from South Africa and is welcomed by millions"},
+  {yr:"1919 CE",t:"Jallianwala Bagh Massacre — British troops fire on 379+ unarmed civilians"},
+  {yr:"1920 CE",t:"Gandhi launches Non-Cooperation Movement — first mass civil disobedience"},
+  {yr:"1928 CE",t:"Simon Commission is boycotted nationwide — 'Simon Go Back' echoes everywhere"},
+  {yr:"1929 CE",t:"Jawaharlal Nehru hoists the Tricolour at Lahore — demanding full independence"},
+  {yr:"1930 CE",t:"Gandhi leads the 390 km Dandi Salt March against the British salt tax"},
+  {yr:"1931 CE",t:"Bhagat Singh, Rajguru and Sukhdev are hanged at Lahore Central Jail"},
+  {yr:"1942 CE",t:"Quit India Movement — Gandhi declares Do or Die from Gowalia Tank, Bombay"},
+  {yr:"1943 CE",t:"Bengal Famine — two to three million die as British policies divert food"},
+  {yr:"1943 CE",t:"Subhas Chandra Bose takes command of the Indian National Army in Singapore"},
+  {yr:"1946 CE",t:"Royal Indian Navy Mutiny — 20,000 sailors revolt against the British in Bombay"},
+  {yr:"1947 CE",t:"India attains independence at midnight — Nehru delivers the Tryst with Destiny"},
+  {yr:"1948 CE",t:"Gandhi is assassinated by Nathuram Godse in New Delhi, aged 78"},
+  {yr:"1948 CE",t:"Indian Army liberates Hyderabad in Operation Polo — the Nizam surrenders"},
+  {yr:"1950 CE",t:"The Constitution of India comes into force — India becomes a Republic"},
+  {yr:"1962 CE",t:"Sino-Indian War — India suffers a humiliating defeat in the Himalayan border conflict"},
+  {yr:"1971 CE",t:"Bangladesh Liberation War — India defeats Pakistan; 93,000 soldiers surrender"},
+  {yr:"c. 1400 BCE",t:"Battle of the Ten Kings — King Sudas defeats a confederacy of ten tribal kings on the Ravi river"},
+  {yr:"c. 1500 BCE",t:"Composition of the Rigveda begins — the oldest surviving Sanskrit text"},
+  {yr:"c. 800 BCE",t:"Upanishads are composed, laying the philosophical foundation of Vedanta"},
+  {yr:"326 BCE",t:"Battle of the Hydaspes — Alexander the Great defeats King Porus on the Jhelum river"},
+  {yr:"305 BCE",t:"Chandragupta Maurya defeats Seleucus I, securing the Hindu Kush frontier"},
+  {yr:"250 BCE",t:"Ashoka sends Buddhist missionaries to Sri Lanka, Central Asia, and the Mediterranean"},
+  {yr:"78 CE",t:"Kanishka the Great expands the Kushan Empire across Central Asia and North India"},
+  {yr:"399 CE",t:"Chinese monk Faxian begins his pilgrimage through Gupta India, recording its prosperity"},
+  {yr:"629 CE",t:"Xuanzang arrives in India and studies at Nalanda University for years"},
+  {yr:"712 CE",t:"Arab armies under Muhammad bin Qasim establish the first Muslim foothold in Sindh"},
+  {yr:"1024 CE",t:"Mahmud of Ghazni raids and destroys the Somnath Temple"},
+  {yr:"1191 CE",t:"First Battle of Tarain — Prithviraj Chauhan defeats Muhammad of Ghor"},
+  {yr:"1290 CE",t:"Jalal ud-Din Khilji founds the Khilji dynasty of the Delhi Sultanate"},
+  {yr:"1398 CE",t:"Timur sacks Delhi, leaving the Sultanate devastated for decades"},
+  {yr:"1510 CE",t:"Portuguese capture Goa, establishing their first colonial foothold in India"},
+  {yr:"1565 CE",t:"Battle of Talikota — allied Deccan Sultanates crush the Vijayanagara Empire"},
+  {yr:"1631 CE",t:"Mumtaz Mahal dies in childbirth — Shah Jahan begins building the Taj Mahal"},
+  {yr:"1666 CE",t:"Shivaji makes a daring escape from Aurangzeb's house arrest in Agra"},
+  {yr:"1674 CE",t:"Shivaji is crowned Chhatrapati at Raigad, formally founding the Maratha Empire"},
+  {yr:"1737 CE",t:"Marathas defeat the Mughals at the Battle of Delhi, asserting dominance in the north"},
+  {yr:"1761 CE",t:"Third Battle of Panipat — Afghan forces under Ahmad Shah Abdali defeat the Marathas"},
+  {yr:"1764 CE",t:"Battle of Buxar — British East India Company defeats a Mughal-Awadh-Bengal alliance"},
+  {yr:"1857 CE",t:"Mangal Pandey's defiance at Barrackpore helps spark the Revolt of 1857"},
+  {yr:"1905 CE",t:"Gopal Krishna Gokhale founds the Servants of India Society for social reform"},
+  {yr:"1925 CE",t:"Rashtriya Swayamsevak Sangh (RSS) is founded in Nagpur"},
+  {yr:"1929 CE",t:"Bhagat Singh and companions bomb the Central Legislative Assembly in Delhi"},
+  {yr:"1935 CE",t:"Government of India Act introduces provincial autonomy under British oversight"},
+  {yr:"1940 CE",t:"Muslim League passes the Lahore Resolution, demanding separate Muslim states"},
+  {yr:"1945 CE",t:"INA soldiers are tried at the Red Fort, igniting nationwide protests demanding their release"},
+  {yr:"1947 CE",t:"Radcliffe Line is drawn overnight, partitioning British India into two nations"},
+  {yr:"1949 CE",t:"Constituent Assembly adopts the Constitution of India after nearly three years of drafting"},
+  {yr:"1956 CE",t:"States Reorganisation Act redraws India's internal boundaries along linguistic lines"},
+  {yr:"1965 CE",t:"Indo-Pakistani War of 1965 ends in stalemate after fierce tank battles in Punjab"},
+  {yr:"1974 CE",t:"India conducts its first nuclear test, Smiling Buddha, at Pokhran"},
+  {yr:"1984 CE",t:"Operation Blue Star and the assassination of Indira Gandhi shake the nation"},
+  {yr:"1991 CE",t:"Finance Minister Manmohan Singh liberalizes the Indian economy, ending decades of restriction"},
+];
+
+function pickRandomTicks(n){
+  const arr=TICKS.slice();
+  for(let i=arr.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[arr[i],arr[j]]=[arr[j],arr[i]];}
+  return arr.slice(0,n);
+}
+
+(function(){
+  const w=document.getElementById('tickerEvents');
+  const activeTicks=pickRandomTicks(22);
+  activeTicks.forEach((ev,i)=>{
+    const el=document.createElement('div');
+    el.className='ticker-item'+(i===0?' visible':'');
+    el.innerHTML=`<span class="yr">${ev.yr}</span>${ev.t}`;
+    el.addEventListener('click',()=>{
+      selectMode('topic');
+      const q=ev.t.split('—')[0].replace(/[\d,+]+\s*(BCE|CE|km|,)\s*/gi,'').trim().replace(/\s+/g,' ').slice(0,55);
+      queryInput.value=q;
+      runQuery(q);
+    });
+    w.appendChild(el);
+  });
+  let cur=0;
+  setInterval(()=>{
+    const items=w.querySelectorAll('.ticker-item');
+    items[cur].classList.remove('visible');
+    cur=(cur+1)%items.length;
+    items[cur].classList.add('visible');
+  },3800);
+})();
+
+/* ══ CLOCK ══ */
+function updateClock(){
+  const n=new Date();
+  const h=String(n.getHours()).padStart(2,'0'),m=String(n.getMinutes()).padStart(2,'0'),s=String(n.getSeconds()).padStart(2,'0');
+  document.getElementById('clockTime').textContent=h+':'+m+':'+s;
+  const D=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+  const M=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  document.getElementById('clockDate').textContent=D[n.getDay()]+' '+n.getDate()+' '+M[n.getMonth()]+' '+n.getFullYear();
+}
+updateClock();setInterval(updateClock,1000);
+
+/* ══ GATE ══ */
+const gate=document.getElementById('gate'),site=document.getElementById('site');
+function escH(s){const d=document.createElement('div');d.innerText=s==null?'':String(s);return d.innerHTML;}
+document.getElementById('nameInput').addEventListener('input',function(){
+  const v=this.value.trim();
+  document.getElementById('gatePreview').innerHTML=v?`The plates await, <strong>${escH(v)}</strong>`:'&nbsp;';
+});
+document.getElementById('gateForm').addEventListener('submit',function(e){
+  e.preventDefault();
+  const name=(document.getElementById('nameInput').value||'').trim()||'Traveller';
+  document.getElementById('greetingName').textContent=name;
+  document.title=name+"'s Aryavart — The Living Memory of a Civilization";
+  gate.classList.add('sinking');
+  setTimeout(()=>{
+    gate.style.display='none';
+    site.style.display='block';
+    window.scrollTo(0,0);
+    showWelcomePopup(name);
+  },1000);
+});
+
+function showWelcomePopup(name){
+  document.getElementById('wpName').textContent=name;
+  const pick=randomQuote();
+  document.getElementById('wpQuote').textContent=pick.q;
+  document.getElementById('wpAttr').textContent=pick.a;
+  const popup=document.getElementById('welcomePopup');
+  popup.classList.add('visible');
+}
+document.getElementById('wpContinue').addEventListener('click',()=>{
+  document.getElementById('welcomePopup').classList.remove('visible');
+});
+
+/* ══ ERA GRID ══ */
+const eraGrid=document.getElementById('eraGrid');
+ERAS.forEach(era=>{
+  const el=document.createElement('div');el.className='era-card riveted';
+  el.innerHTML=`<div class="era-range">${era.range}</div><h3 class="era-title-c">${era.title}</h3><p class="era-blurb">${era.blurb}</p><div class="era-tags">${era.tags.map(t=>`<span>${t}</span>`).join('')}</div>`;
+  el.addEventListener('click',()=>{
+    selectMode('era');queryInput.value=era.title;
+    document.getElementById('gateway-sec').scrollIntoView({behavior:'smooth',block:'start'});
+    setTimeout(()=>runQuery(era.title,era.wiki),350);
+  });
+  eraGrid.appendChild(el);
+});
+
+/* ══ GATEWAY ══ */
+const gwCards=document.querySelectorAll('.gw-card');
+const searchPanel=document.getElementById('searchPanel');
+const panelLabel=document.getElementById('panelLabel');
+const queryInput=document.getElementById('queryInput');
+const goBtn=document.getElementById('goBtn');
+const resultArea=document.getElementById('resultArea');
+const chipRow=document.getElementById('chipRow');
+let mode=null;
+const MODE={
+  era:{label:'🜂 Age Explorer — type an age, dynasty, or era',placeholder:'e.g. Gupta Empire, Delhi Sultanate, Maratha Empire…',chips:['Maurya Empire','Gupta Empire','Delhi Sultanate','Mughal Empire','Maratha Empire','Vijayanagara Empire','Indian Freedom Struggle','Indus Valley Civilization','Vedic Period','Chola Dynasty','British Raj','Independent India']},
+  topic:{label:'📜 Subject Search — any person, event, place, or idea',placeholder:'e.g. Chandragupta Maurya, Battle of Panipat, Quit India Movement…',chips:['Chandragupta Maurya','Battle of Plassey','Ashoka the Great','Mahatma Gandhi','Rani Lakshmibai','Bhagat Singh','Taj Mahal','Nalanda University','Battle of the Ten Kings','Akbar','Shivaji Maharaj','Subhas Chandra Bose','Battle of Panipat','Tipu Sultan','Jallianwala Bagh','Quit India Movement']},
+  date:{label:'📅 Date Lookup — a date, with or without the year',placeholder:'e.g. 15 August 1947, 23 March 1931, or just 1857…',chips:['15 August 1947','26 January 1950','23 March 1931','13 April 1919','1857','Today','1526','1761','1947','1942','9 August 1925']}
+};
+function shuffleSlice(arr,n){const a=arr.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a.slice(0,n);}
+function selectMode(m){
+  mode=m;
+  gwCards.forEach(c=>c.classList.toggle('active',c.dataset.mode===m));
+  const info=MODE[m];
+  panelLabel.textContent=info.label;
+  queryInput.placeholder=info.placeholder;
+  const shownChips=shuffleSlice(info.chips,7);
+  chipRow.innerHTML=shownChips.map(c=>`<button class="chip" type="button">${c}</button>`).join('');
+  chipRow.querySelectorAll('.chip').forEach(chip=>{chip.addEventListener('click',()=>{queryInput.value=chip.textContent;runQuery(chip.textContent);});});
+  searchPanel.classList.add('visible');
+  setTimeout(()=>queryInput.focus(),50);
+}
+gwCards.forEach(c=>c.addEventListener('click',()=>{selectMode(c.dataset.mode);searchPanel.scrollIntoView({behavior:'smooth',block:'nearest'});}));
+goBtn.addEventListener('click',()=>runQuery(queryInput.value));
+queryInput.addEventListener('keydown',e=>{if(e.key==='Enter')runQuery(queryInput.value);});
+
+/* ══ WIKIPEDIA ENGINE ══ */
+const WAPI="https://en.wikipedia.org/w/api.php";
+const MONTHS=["January","February","March","April","May","June","July","August","September","October","November","December"];
+const BLOCK=/\b(TV series|television series|serial|soap opera|\bfilm\b|web series|drama series|Indian television|Colors TV|Star Plus|Zee TV|Sony TV|season \d|episode|fictional character|anime|manga|comic book)\b/i;
+const HIST_BOOST=/\b(emperor|king|queen|empress|empire|battle|war|dynasty|maharaja|sultan|treaty|movement|independence|revolt|civilization|republic|governance|ruler|reign|kingdom|general|conquest|rebellion|freedom fighter|statesman|philosopher|mathematician|poet|architect)\b/i;
+function wU(p){return WAPI+'?'+new URLSearchParams({format:'json',origin:'*',...p});}
+async function wF(p){const r=await fetch(wU(p));if(!r.ok)throw new Error('Wikipedia error '+r.status);return r.json();}
+async function smartSearch(q){
+  const [rPlain,rIndia,rHist]=await Promise.all([
+    wF({action:'query',list:'search',srsearch:q,srlimit:10}).catch(()=>({query:{search:[]}})),
+    wF({action:'query',list:'search',srsearch:q+' India',srlimit:8}).catch(()=>({query:{search:[]}})),
+    wF({action:'query',list:'search',srsearch:q+' history',srlimit:8}).catch(()=>({query:{search:[]}}))
+  ]);
+  let hits=[...(rPlain.query?.search||[]),...(rIndia.query?.search||[]),...(rHist.query?.search||[])];
+  const seen=new Set();hits=hits.filter(h=>{if(seen.has(h.title))return false;seen.add(h.title);return true;});
+  const qWords=q.toLowerCase().replace(/[^\w\s]/g,' ').split(/\s+/).filter(w=>w.length>2);
+  function overlapScore(title){
+    const t=title.toLowerCase();
+    let n=0;
+    qWords.forEach(w=>{ if(t.includes(w)) n++; });
+    return n;
+  }
+  function score(h){
+    const txt=h.title+' '+(h.snippet||'');
+    if(BLOCK.test(h.title)||BLOCK.test(h.snippet||''))return -999;
+    let s=(h.wordcount||0)*0.3;
+    s+=overlapScore(h.title)*3000;
+    if(HIST_BOOST.test(txt))s+=2500;
+    if(/india/i.test(txt))s+=1200;
+    if(/may refer to|disambiguation/i.test(h.snippet||''))s-=2000;
+    return s;
+  }
+  hits.sort((a,b)=>score(b)-score(a));
+  const filtered=hits.filter(h=>score(h)>-100);
+  if(!filtered.length){
+    const rawPlain=(rPlain.query?.search||[]).filter(h=>!BLOCK.test(h.title));
+    if(rawPlain.length) return rawPlain;
+    throw new Error(`No entry found for "${q}" in the archive. Try a different spelling, or add a year — e.g. "${q} 1757".`);
+  }
+  return filtered;
+}
+async function getExtract(title){
+  const d=await wF({action:'query',prop:'extracts',explaintext:1,titles:title,redirects:1});
+  return Object.values(d.query?.pages||{})[0]?.extract||'';
+}
+async function getThumb(title){
+  try{
+    const d=await wF({action:'query',prop:'pageimages',piprop:'thumbnail',pithumbsize:600,titles:title,redirects:1});
+    const src=Object.values(d.query?.pages||{})[0]?.thumbnail?.source;
+    if(src&&/logo|poster|screenshot|seal_of|flag_of|emblem/i.test(src))return null;
+    return src||null;
+  }catch{return null;}
+}
+async function getLinks(title){
+  try{const d=await wF({action:'query',prop:'links',titles:title,redirects:1,plnamespace:0,pllimit:60});return (Object.values(d.query?.pages||{})[0]?.links||[]).map(l=>l.title);}catch{return[];}
+}
+async function getShortDesc(title){
+  try{const d=await wF({action:'query',prop:'pageprops',titles:title,redirects:1});return Object.values(d.query?.pages||{})[0]?.pageprops?.['wikibase-shortdesc']||'';}catch{return'';}
+}
+function parseSections(text){
+  const lines=text.split('\n').map(l=>l.trim()).filter(l=>l.length>0);
+  const secs={};let cur='Overview';let buf=[];
+  const SM=/^(Early life|Background|Origins?|Rise|Reign|Rule|Administration|Military|Campaigns?|Conquest|Legacy|Death|Decline|Fall|Aftermath|Significance|Impact|Economy|Religion|Culture|Architecture|Geography|Family|History|Formation|Events?|Course|Outcome|Causes?|Effects?)$/i;
+  for(const l of lines){
+    if(SM.test(l)&&l.length<40){if(buf.length)secs[cur]=(secs[cur]||[]).concat(buf);cur=l;buf=[];}
+    else if(l.length>30)buf.push(l);
+  }
+  if(buf.length)secs[cur]=(secs[cur]||[]).concat(buf);
+  return secs;
+}
+function figNames(links){
+  const bl=/\b(district|state|river|empire|dynasty|kingdom|war|battle|treaty|movement|party|city|fort|temple|college|university|century|india|period|era|age)\b/i;
+  return links.filter(t=>{if(bl.test(t))return false;const w=t.split(' ');return w.length>=2&&w.length<=4&&/^[A-Z]/.test(t)&&!/^\d/.test(t);}).slice(0,7);
+}
+function mkSec(iconSvg,h4,html){return`<div class="res-section"><div class="res-section-head"><div class="sec-icon">${iconSvg}</div><h4>${h4}</h4></div>${html}</div><div class="fact-divider"></div>`;}
+const ICO_OV=`<svg viewBox="0 0 22 22" fill="none"><circle cx="11" cy="11" r="9" stroke="var(--copper-b)" stroke-width="1.8"/><line x1="11" y1="7" x2="11" y2="11" stroke="var(--copper-b)" stroke-width="1.8" stroke-linecap="round"/><circle cx="11" cy="14" r="1" fill="var(--copper-b)"/></svg>`;
+const ICO_EV=`<svg viewBox="0 0 22 22" fill="none"><path d="M4 11h14M11 4l7 7-7 7" stroke="var(--terracotta-b)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+const ICO_FG=`<svg viewBox="0 0 22 22" fill="none"><circle cx="11" cy="8" r="4" stroke="var(--copper-b)" stroke-width="1.8"/><path d="M3 19c0-4 3.6-7 8-7s8 3 8 7" stroke="var(--copper-b)" stroke-width="1.8" stroke-linecap="round"/></svg>`;
+const ICO_LG=`<svg viewBox="0 0 22 22" fill="none"><path d="M11 2l2.4 7h7.2l-5.8 4.2 2.2 6.8L11 16l-6 4 2.2-6.8L1.4 9H8.6z" stroke="var(--copper-b)" stroke-width="1.6" stroke-linejoin="round"/></svg>`;
+const ICO_RL=`<svg viewBox="0 0 22 22" fill="none"><circle cx="11" cy="11" r="3" stroke="var(--patina)" stroke-width="1.8"/><circle cx="4" cy="5" r="2" stroke="var(--patina)" stroke-width="1.5"/><circle cx="18" cy="5" r="2" stroke="var(--patina)" stroke-width="1.5"/><circle cx="4" cy="17" r="2" stroke="var(--patina)" stroke-width="1.5"/><circle cx="18" cy="17" r="2" stroke="var(--patina)" stroke-width="1.5"/><line x1="6" y1="6.5" x2="8.5" y2="9" stroke="var(--patina)" stroke-width="1.3"/><line x1="15.5" y1="6.5" x2="13.5" y2="9" stroke="var(--patina)" stroke-width="1.3"/><line x1="6" y1="15.5" x2="8.5" y2="13" stroke="var(--patina)" stroke-width="1.3"/><line x1="15.5" y1="15.5" x2="13.5" y2="13" stroke="var(--patina)" stroke-width="1.3"/></svg>`;
+
+async function buildDossier(q,preset){
+  const hits=preset?[{title:preset}]:await smartSearch(q);
+  const title=hits[0].title;
+  const related=hits.slice(1,6).map(h=>h.title);
+  const [extract,thumb,links,sd]=await Promise.all([getExtract(title),getThumb(title),getLinks(title),getShortDesc(title)]);
+  if(!extract)throw new Error(`Found "${title}" but could not load its text. Try a slightly different phrasing.`);
+  const secs=parseSections(extract);
+  const ap=Object.values(secs).flat();
+  const ov=ap.slice(0,3),body=ap.slice(3,Math.max(3,ap.length-2)),cl=ap.length>4?ap.slice(-2):[];
+  const figs=figNames(links);
+  let mh='';
+  if(ov.length)mh+=mkSec(ICO_OV,'Overview',ov.map(p=>`<p>${escH(p)}</p>`).join(''));
+  if(body.length)mh+=mkSec(ICO_EV,'Course of Events & Key Details',body.map(p=>`<p>${escH(p)}</p>`).join(''));
+  if(figs.length)mh+=mkSec(ICO_FG,'Key Figures & Connections',`<ul>${figs.map(f=>`<li><strong>${escH(f)}</strong></li>`).join('')}</ul>`);
+  if(cl.length)mh+=mkSec(ICO_LG,'Legacy & Historical Significance',cl.map(p=>`<p>${escH(p)}</p>`).join(''));
+  if(related.length)mh+=mkSec(ICO_RL,'Related Entries',related.map(r=>`<div class="related-item" onclick="relClick('${escH(r).replace(/'/g,"\\'")}')">${escH(r)}</div>`).join(''));
+  const facts=[sd?{l:'Description',v:sd}:null,{l:'Archive Entry',v:title},{l:'Depth',v:ap.length>12?'Extensive':ap.length>6?'Detailed':'Overview'}].filter(Boolean);
+  return{title,period:sd||'Aryavart Archive',mh,thumb,facts,related,url:'https://en.wikipedia.org/wiki/'+encodeURIComponent(title.replace(/ /g,'_'))};
+}
+function parseDateQ(raw){
+  const q=raw.trim().toLowerCase();
+  if(q==='today'||q==='today in history'){const n=new Date();return{day:n.getDate(),month:n.getMonth(),year:null};}
+  if(/^\d{3,4}$/.test(q))return{day:null,month:null,year:parseInt(q)};
+  const mns=MONTHS.map(m=>m.toLowerCase());let day=null,month=null,year=null;
+  const ym=q.match(/\b(\d{3,4})\b/);if(ym)year=parseInt(ym[1]);
+  const dm=q.match(/\b(\d{1,2})(st|nd|rd|th)?\b/);if(dm)day=parseInt(dm[1]);
+  for(let i=0;i<mns.length;i++)if(q.includes(mns[i])){month=i;break;}
+  if(day===year)day=null;
+  return{day,month,year};
+}
+async function buildDateDossier(q){
+  const{day,month,year}=parseDateQ(q);
+  const indRx=/india|indian|mughal|maurya|gupta|chola|delhi|bengal|punjab|maratha|gandhi|nehru|sultanate|\braj\b|hindu|sepoy|kashmir|bombay|calcutta|madras|hyderabad|mumbai|sikh|peshwa|nizam|nawab|partition|british india|independence/i;
+  if(day!==null&&month!==null){
+    const pt=MONTHS[month]+' '+day;
+    const ext=await getExtract(pt);
+    if(!ext)throw new Error('No calendar page found for "'+pt+'".');
+    const lines=ext.split('\n').map(l=>l.trim()).filter(Boolean);
+    const india=lines.filter(l=>indRx.test(l));
+    let use=india.length?india:lines.filter(l=>/^\d{3,4}/.test(l));
+    if(year){const yf=use.filter(l=>l.includes(String(year)));if(yf.length)use=yf;}
+    use=use.slice(0,18);
+    const mh=use.length?mkSec(ICO_EV,india.length?'Indian History Events on '+pt:'Notable Events on '+pt,`<ul>${use.map(l=>`<li>${escH(l)}</li>`).join('')}</ul>`):`<p>No clear Indian-history events found for ${escH(pt)}. Try removing the year or use Subject Search.</p>`;
+    return{title:pt+(year?', '+year:'')+ ' — On This Date',period:pt,mh,thumb:null,facts:[{l:'Date',v:pt},{l:'Events',v:String(use.length)},{l:'India Filter',v:india.length?'✓ Applied':'General'}],related:[],url:'https://en.wikipedia.org/wiki/'+encodeURIComponent(pt.replace(/ /g,'_'))};
+  }
+  if(year!==null){
+    for(const t of[year+' in India',String(year)]){
+      try{
+        const e=await getExtract(t);
+        if(e){
+          const secs=parseSections(e);const ap=Object.values(secs).flat();
+          let mh=mkSec(ICO_OV,'The Year '+year+' in Aryavart',ap.slice(0,4).map(p=>`<p>${escH(p)}</p>`).join(''));
+          if(ap.length>4)mh+=mkSec(ICO_EV,'Events Through the Year',ap.slice(4,10).map(p=>`<p>${escH(p)}</p>`).join(''));
+          return{title:t,period:String(year),mh,thumb:await getThumb(t),facts:[{l:'Year',v:String(year)}],related:[],url:'https://en.wikipedia.org/wiki/'+encodeURIComponent(t.replace(/ /g,'_'))};
+        }
+      }catch{}
+    }
+    throw new Error('Could not find an archive entry for the year '+year+'.');
+  }
+  throw new Error('Could not parse that date. Try "15 August 1947", "23 March 1931", or just "1857".');
+}
+
+let _queryToken=0;
+async function runQuery(rawQ,preset){
+  const q=(rawQ||'').trim();if(!q)return;
+  const myToken=++_queryToken;
+  goBtn.disabled=true;
+  resultArea.innerHTML=`<div class="loading-row"><span class="ck spin" style="width:1.4rem;height:1.4rem;color:var(--copper-b)"><svg viewBox="0 0 100 100" fill="none"><circle cx="50" cy="50" r="44" stroke="currentColor" stroke-width="9"/></svg></span>&nbsp;Reading the plates for "<em>${escH(q)}</em>"…</div>`;
+  try{
+    const r=mode==='date'?await buildDateDossier(q):await buildDossier(q,preset);
+    if(myToken!==_queryToken)return;
+    renderResult(r);
+    resultArea.scrollIntoView({behavior:'smooth',block:'start'});
+  }catch(err){
+    if(myToken!==_queryToken)return;
+    resultArea.innerHTML=`<div class="error-box">⚠ ${escH(err.message||'Something went wrong.')}</div>`;
+  }finally{
+    if(myToken===_queryToken)goBtn.disabled=false;
+  }
+}
+function relClick(t){queryInput.value=t;runQuery(t);document.getElementById('searchPanel').scrollIntoView({behavior:'smooth',block:'nearest'});}
+function renderResult(r){
+  const fH=(r.facts||[]).map(f=>`<div class="fact-row"><span class="fl">${escH(f.l)}</span><span class="fv">${escH(f.v)}</span></div>`).join('');
+  const iH=r.thumb?`<div class="sidebar-img"><img src="${r.thumb}" alt="${escH(r.title)}" loading="lazy"><div class="img-cap">${escH(r.title)}</div></div>`:'';
+  const relH=r.related&&r.related.length?`<div class="related-box"><div class="related-box-head">Related Entries</div>${r.related.map(t=>`<div class="related-item" onclick="relClick('${escH(t).replace(/'/g,"\\'")}')">${escH(t)}</div>`).join('')}</div>`:'';
+  resultArea.innerHTML=`<div class="scroll-result">
+    <div class="res-header">
+      <h3>${escH(r.title)}</h3>
+      <div class="res-period">${escH(r.period)}</div>
+      <span class="res-badge">📚 Archive Record</span>
+    </div>
+    <div class="res-body">
+      <div class="res-main">${r.mh||'<p>No content available.</p>'}</div>
+      <div class="res-sidebar">
+        ${iH}
+        <div class="facts-box"><div class="facts-box-head">At a Glance</div>${fH}</div>
+        ${relH}
+        <a class="source-link" href="${r.url}" target="_blank" rel="noopener">📖 Read full article on Wikipedia ↗</a>
+      </div>
+    </div>
+  </div>`;
+}
+</script>
+</body>
+</html>
